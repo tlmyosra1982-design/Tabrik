@@ -1,0 +1,531 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#76558e">
+<title>YOSRA | New Year 2027 | Shahla</title>
+
+<style>
+*{
+ box-sizing:border-box;
+}
+
+body{
+ margin:0;
+ min-height:100vh;
+ min-height:100dvh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:18px;
+ overflow-x:hidden;
+ overflow-y:auto;
+ font-family:Tahoma,Arial,sans-serif;
+ background:
+ radial-gradient(circle at 15% 15%,#b99bd0 0%,transparent 35%),
+ radial-gradient(circle at 85% 85%,#e6b9a0 0%,transparent 35%),
+ linear-gradient(145deg,#49305f,#956c9e,#c38c9b);
+}
+
+canvas{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ pointer-events:none;
+ z-index:2;
+}
+
+.card{
+ width:100%;
+ max-width:460px;
+ position:relative;
+ text-align:center;
+ padding:34px 23px 28px;
+ border:1px solid #e7c98e;
+ border-radius:27px;
+ background:linear-gradient(
+  145deg,
+  rgba(255,250,240,.97),
+  rgba(245,233,244,.96)
+ );
+ color:#573c65;
+ box-shadow:
+  0 15px 65px rgba(40,21,52,.35),
+  0 0 35px rgba(255,232,183,.4);
+ overflow:hidden;
+ z-index:1;
+}
+
+.card:before{
+ content:"";
+ position:absolute;
+ inset:7px;
+ border:1px solid #d9b477;
+ border-radius:20px;
+ pointer-events:none;
+}
+
+.top{
+ color:#a37a3e;
+ font-size:10px;
+ letter-spacing:4px;
+ position:relative;
+}
+
+h1{
+ font-family:Georgia,serif;
+ font-size:38px;
+ line-height:1.2;
+ color:#97682e;
+ margin:22px 0 8px;
+ text-shadow:0 2px 12px #e5c58c66;
+}
+
+.year{
+ font-family:Georgia,serif;
+ font-size:32px;
+ letter-spacing:9px;
+ color:#a778a8;
+ font-weight:bold;
+}
+
+.subtitle{
+ color:#956d9d;
+ font-size:10px;
+ letter-spacing:2px;
+ margin-top:12px;
+}
+
+.decoration{
+ font-size:20px;
+ margin:23px 0;
+ color:#bd9660;
+ letter-spacing:8px;
+ animation:shine 3s infinite ease-in-out;
+}
+
+@keyframes shine{
+ 50%{
+  opacity:.65;
+  transform:scale(1.04);
+ }
+}
+
+.line{
+ width:85px;
+ height:1px;
+ background:linear-gradient(
+  90deg,
+  transparent,
+  #bc9655,
+  transparent
+ );
+ margin:20px auto;
+}
+
+.name{
+ font-size:21px;
+ color:#a16e94;
+ margin:20px 0;
+ font-weight:bold;
+ line-height:1.9;
+}
+
+.message{
+ font-size:13px;
+ line-height:2.6;
+ color:#5c4865;
+ padding:0 5px;
+ animation:appear 2s ease both;
+}
+
+@keyframes appear{
+ from{
+  opacity:0;
+  transform:translateY(12px);
+ }
+ to{
+  opacity:1;
+  transform:translateY(0);
+ }
+}
+
+.wish{
+ font-size:12px;
+ color:#95719a;
+ line-height:2.4;
+}
+
+.music-btn{
+ border:1px solid #c7a66c;
+ border-radius:30px;
+ padding:14px 25px;
+ background:linear-gradient(
+  120deg,
+  #9a70a9,
+  #76558e
+ );
+ color:white;
+ font-size:13px;
+ margin-top:22px;
+ cursor:pointer;
+ box-shadow:0 5px 18px #76558e44;
+ font-family:Tahoma,sans-serif;
+}
+
+.music-btn:active{
+ transform:scale(.96);
+}
+
+.footer{
+ font-size:9px;
+ color:#a88b9f;
+ margin-top:26px;
+ letter-spacing:3px;
+}
+
+.glow{
+ position:absolute;
+ width:170px;
+ height:170px;
+ border-radius:50%;
+ filter:blur(50px);
+ pointer-events:none;
+}
+
+.glow.one{
+ background:#f5d18c55;
+ top:-100px;
+ left:-60px;
+}
+
+.glow.two{
+ background:#c58bd455;
+ bottom:-110px;
+ right:-50px;
+}
+
+@media(max-height:750px){
+ body{
+  align-items:flex-start;
+ }
+ .card{
+  padding:23px 18px;
+ }
+ h1{
+  font-size:32px;
+  margin:14px 0 6px;
+ }
+ .decoration{
+  margin:13px 0;
+ }
+ .line{
+  margin:13px auto;
+ }
+ .name{
+  margin:12px 0;
+  font-size:19px;
+ }
+ .message{
+  line-height:2.2;
+  font-size:12px;
+ }
+ .footer{
+  margin-top:16px;
+ }
+ .music-btn{
+  margin-top:15px;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="lights"></canvas>
+
+<main class="card">
+
+ <div class="glow one"></div>
+ <div class="glow two"></div>
+
+ <div class="top">
+  YOSRA GIFT ENGINE
+ </div>
+
+ <h1>Happy New Year</h1>
+
+ <div class="year">2027</div>
+
+ <div class="subtitle">
+  A NEW YEAR · A NEW BEGINNING
+ </div>
+
+ <div class="decoration">
+  ✧ · ✦ · ✧
+ </div>
+
+ <div class="line"></div>
+
+ <div class="name">
+  شهلا جان و خانواده گرامی
+ </div>
+
+ <div class="message">
+
+  فرارسیدن سال نو میلادی ۲۰۲۷ را<br>
+  صمیمانه تبریک عرض می‌کنم.<br><br>
+
+  آرزو دارم سال جدید برای شما و خانواده عزیزتان<br>
+  سرشار از سلامتی، شادی، آرامش و برکت باشد.<br><br>
+
+  امیدوارم در کنار عزیزانتان،<br>
+  روزهایی پر از عشق، لبخند و خاطرات شیرین<br>
+  پیش رو داشته باشید.<br><br>
+
+  باشد که در سال جدید،<br>
+  خانه‌هایتان همیشه روشن از مهر،<br>
+  دل‌هایتان سرشار از امید<br>
+  و لحظه‌هایتان آکنده از خوشبختی باشد.
+
+ </div>
+
+ <div class="line"></div>
+
+ <div class="wish">
+  بهترین آرزوها برای شما و خانواده محترمتان<br>
+  سال نو میلادی مبارک!
+ </div>
+
+ <div class="decoration">
+  ✧ · ✦ · ✧
+ </div>
+
+ <button class="music-btn" id="music">
+  ♫ پخش ملودی جشن سال نو
+ </button>
+
+ <div class="footer">
+  WITH BEST WISHES · YOSRA STUDIO
+ </div>
+
+</main>
+
+<script>
+// Soft white light particles
+const canvas=document.getElementById("lights");
+const ctx=canvas.getContext("2d");
+
+let W=0;
+let H=0;
+let particles=[];
+
+function resize(){
+
+ W=window.innerWidth;
+ H=window.innerHeight;
+
+ canvas.width=W*devicePixelRatio;
+ canvas.height=H*devicePixelRatio;
+
+ ctx.setTransform(
+  devicePixelRatio,0,0,
+  devicePixelRatio,0,0
+ );
+
+}
+
+window.addEventListener("resize",resize);
+resize();
+
+const colors=[
+ "#ffffff",
+ "#fffaf0",
+ "#f8eee1"
+];
+
+for(let i=0;i<65;i++){
+
+ particles.push({
+  x:Math.random()*W,
+  y:Math.random()*H,
+  size:1+Math.random()*2.5,
+  speed:.25+Math.random()*.5,
+  drift:Math.random()*.4-.2,
+  alpha:.2+Math.random()*.45,
+  color:colors[
+   Math.floor(Math.random()*colors.length)
+  ]
+ });
+
+}
+
+function animate(){
+
+ ctx.clearRect(0,0,W,H);
+
+ particles.forEach(p=>{
+
+  ctx.globalAlpha=p.alpha;
+  ctx.fillStyle=p.color;
+
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+  ctx.fill();
+
+  p.y+=p.speed;
+  p.x+=p.drift;
+
+  if(p.y>H+5){
+   p.y=-5;
+   p.x=Math.random()*W;
+  }
+
+  if(p.x>W+5)p.x=-5;
+  if(p.x<-5)p.x=W+5;
+
+ });
+
+ ctx.globalAlpha=1;
+
+ requestAnimationFrame(animate);
+
+}
+
+animate();
+
+
+// Original festive instrumental melody
+let audio=null;
+let playing=false;
+let timer=null;
+
+const button=document.getElementById("music");
+
+const notes=[
+ [523.25,.35],
+ [659.25,.35],
+ [783.99,.5],
+ [659.25,.35],
+ [698.46,.35],
+ [783.99,.5],
+ [880,.4],
+ [783.99,.4],
+ [698.46,.4],
+ [659.25,.7],
+ [523.25,.5],
+ [587.33,.35],
+ [698.46,.35],
+ [783.99,.5],
+ [880,.35],
+ [783.99,.35],
+ [698.46,.5],
+ [659.25,.7],
+ [587.33,.7],
+ [523.25,.4],
+ [659.25,.4],
+ [783.99,.4],
+ [1046.5,.8],
+ [783.99,.4],
+ [659.25,.8]
+];
+
+function startMusic(){
+
+ const AudioContextClass=
+  window.AudioContext||
+  window.webkitAudioContext;
+
+ if(!AudioContextClass){
+  button.textContent="پخش موسیقی در این مرورگر پشتیبانی نمی‌شود";
+  return;
+ }
+
+ if(!audio){
+  audio=new AudioContextClass();
+ }
+
+ audio.resume();
+
+ playing=true;
+
+ button.textContent="Ⅱ توقف موسیقی";
+
+ let index=0;
+
+ function playNext(){
+
+  if(!playing)return;
+
+  const [frequency,duration]=notes[index];
+
+  const now=audio.currentTime;
+
+  const oscillator=audio.createOscillator();
+  const gain=audio.createGain();
+
+  oscillator.type="sine";
+  oscillator.frequency.value=frequency;
+
+  gain.gain.setValueAtTime(0,now);
+
+  gain.gain.linearRampToValueAtTime(
+   .10,
+   now+.04
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+   .001,
+   now+duration
+  );
+
+  oscillator.connect(gain);
+  gain.connect(audio.destination);
+
+  oscillator.start(now);
+  oscillator.stop(now+duration+.04);
+
+  index=(index+1)%notes.length;
+
+  timer=setTimeout(
+   playNext,
+   duration*1000+100
+  );
+
+ }
+
+ playNext();
+
+}
+
+function stopMusic(){
+
+ playing=false;
+
+ clearTimeout(timer);
+
+ if(audio){
+  audio.suspend();
+ }
+
+ button.textContent="♫ پخش ملودی جشن سال نو";
+
+}
+
+button.addEventListener("click",()=>{
+
+ if(playing){
+  stopMusic();
+ }else{
+  startMusic();
+ }
+
+});
+
+</script>
+
+</body>
+</html>
